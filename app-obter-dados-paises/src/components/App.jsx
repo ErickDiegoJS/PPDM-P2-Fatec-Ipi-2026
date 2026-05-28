@@ -6,10 +6,9 @@ import { InputIcon } from 'primereact/inputicon'
 import { InputText } from 'primereact/inputtext'
 
 const App = () => {
-  const [icone] = useState('earth-americas')
+  const [icone, setIcone] = useState('earth-americas')
   const [termoBusca, setTermoBusca] = useState('')
   const [pais, setPais] = useState(null)
-
   const buscarPais = async () => {
     try {
       const resposta = await axios.get(`https://restcountries.com/v3.1/name/${termoBusca}`)
@@ -29,7 +28,11 @@ const App = () => {
               <div 
                 className="d-flex align-items-center border rounded mb-3 col-12"
                 style={{height: '6rem'}}>
-                  <i className={`fa-solid fa-4x fa-${icone}`}></i>
+                  {
+                    pais? <img src={pais.flags.png} alt="Bandeira" className="ms-3" style={{height: '80px'}} />
+                    :<i className={`fa-solid fa-4x fa-${icone}`}></i>
+                  }
+                  
                   <p className="w-75 ms-3 text-center fs-5">
                     {
                       pais ? `${pais.name.common}` : `...`
@@ -49,8 +52,7 @@ const App = () => {
                 className="btn btn-outline-primary w-100 mt-2">
                   Encontrar pais
               </button>
-              <div 
-                className="border rounded mb-3 mt-3 col-12 pt-2">
+              <div className="border rounded mb-3 mt-3 col-12 pt-2">
                   <p className="w-100 ms-3 fs-5">
                     {
                       pais ? `Nome comum: ${pais.name.common}` : `Nome comum: ...`
@@ -66,6 +68,11 @@ const App = () => {
                       pais ? `Nome em russo: ${pais.name.nativeName?.rus?.common || '...'}` : `Nome em russo: ...`
                     }
                   </p>
+              </div>
+              <div className="border rounded mb-3 mt-3 col-12 pt-2 text-center">
+                  {
+                    pais ? <a href={pais.maps.openStreetMaps}> Ver no mapa </a> : `...`
+                  }
               </div>
             </div>
           </div>
