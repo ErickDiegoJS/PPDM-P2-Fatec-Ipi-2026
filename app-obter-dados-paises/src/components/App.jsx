@@ -11,8 +11,13 @@ const App = () => {
   const [pais, setPais] = useState(null)
 
   const buscarPais = async () => {
-    const resposta = await axios.get(`https://restcountries.com/v3.1/name/${termoBusca}`)
-    setPais(resposta.data[0])
+    try {
+      const resposta = await axios.get(`https://restcountries.com/v3.1/name/${termoBusca}`)
+      setPais(resposta.data[0])
+    } catch (erro) {
+      console.error('País não encontrado:', erro)
+      setPais(null)
+    }
   }
   
   return (
@@ -44,11 +49,28 @@ const App = () => {
                 className="btn btn-outline-primary w-100 mt-2">
                   Encontrar pais
               </button>
+              <div 
+                className="border rounded mb-3 mt-3 col-12 pt-2">
+                  <p className="w-100 ms-3 fs-5">
+                    {
+                      pais ? `Nome comum: ${pais.name.common}` : `Nome comum: ...`
+                    }
+                  </p>
+                  <p className="w-100 ms-3 fs-5">
+                    {
+                      pais ? `Nome oficial: ${pais.name.official}` : `Nome oficial: ...`
+                    }
+                  </p>
+                  <p className="w-100 ms-3 fs-5">
+                    {
+                      pais ? `Nome em russo: ${pais.name.nativeName?.rus?.common || '...'}` : `Nome em russo: ...`
+                    }
+                  </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-
     </div>
   )
 }
